@@ -1,0 +1,134 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #38bdf8;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #94a3b8;
+    font-size: 1.1rem;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    grid-auto-rows: 220px; 
+    gap: 20px; 
+}
+
+.box {
+    background-color: #1e293b;
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid #334155;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    align-items: flex-start;
+
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-8px);
+    background-color: #273548;
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+}
+
+.box-hero {
+    grid-column: span 2; 
+    grid-row: span 1;
+    background: linear-gradient(135deg, #0369a1, #1e293b);
+}
+
+.box-react {
+    grid-column: span 2; 
+}
+
+.box-laravel {
+    grid-column: span 1;
+    grid-row: span 2; 
+}
+
+.box-next {
+     grid-column: span 1; /* este box  si borramos lo mismo resultado*/
+      grid-row: span 1;  
+}
+
+.box-contact {
+    grid-column: span 2;
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(56, 189, 248, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+    }
+}
+
+.box-animated {
+    animation: pulseGlow 3s infinite ease-in-out;
+    border-color: #38bdf8;
+}
+
+.box h2, .box h3 {
+    color: #38bdf8;
+    font-size: 1.4rem;
+}
+
+.box p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.tag {
+    background-color: #0369a1;
+    color: #e0f2fe;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+/* para el movil*/
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+    }
+    .box, .box-hero, .box-react, .box-laravel, .box-next, .box-contact {
+        grid-column: span 1;
+        grid-row: span 1;
+        min-height: 200px;
+    }
+}
